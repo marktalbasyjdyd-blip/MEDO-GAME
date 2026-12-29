@@ -199,3 +199,6 @@ input,textarea,select{font-size:16px;max-width:100%}
 .headLeft{flex-wrap:wrap}
 .headLeft .installBtn,.headLeft .reservedInstallBtn{font-size:11px;padding:7px 8px;white-space:nowrap}
 @media(max-width:520px){.headLeft{gap:5px}.headLeft .installBtn,.headLeft .reservedInstallBtn{font-size:10px;padding:7px 6px}}
+
+/* MEDO privacy and presence indicators */
+.friendPresence{font-size:11px;color:#7a827e!important;font-weight:400}.friendPresence.online{color:#128c59!important}.privacySettings{margin:16px 0;padding:13px;background:#f7f8f7;border:1px solid #e8ece9;border-radius:12px}.privacySettings h3{margin:0 0 10px;font-size:14px;color:#284b3e}.privacyOption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e6ebe7}.privacyOption:first-of-type{border-top:0}.privacyOption span{display:flex;flex-direction:column;gap:4px}.privacyOption b{font-size:13px}.privacyOption small{font-size:11px;color:#77817b}.privacyOption input{width:20px;height:20px;accent-color:#128c59;flex:0 0 auto}
