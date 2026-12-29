@@ -44,3 +44,26 @@ header{direction:ltr}.headLeft{direction:rtl}
 
 /* MEDO friend request flow */
 .friendRequests{margin-top:20px;padding-top:14px;border-top:1px solid var(--border,#ddd);display:flex;flex-direction:column;gap:10px}.friendRequests h3{margin:10px 0 4px}.requestRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border,#eee)}.requestRow span{flex:1;min-width:100px}.requestRow button{white-space:nowrap}.friendRequests>input{width:100%;box-sizing:border-box}
+
+
+/* MEDO groups and status tabs */
+.homeTabs{display:flex;gap:8px;max-width:760px;margin:4px auto 14px;padding:5px;background:#eeedf6;border-radius:13px}
+.homeTabs button{flex:1;background:transparent;color:#615f75;font-weight:700;padding:11px 8px}
+.homeTabs button.active{background:#6756e8;color:#fff;box-shadow:0 3px 10px #6756e833}
+.groupCreate{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.friendPick{display:flex;align-items:center;gap:9px;padding:5px 0;font-weight:600}
+.friendPick input{width:18px;height:18px;flex:0 0 auto}
+.groupItem{display:flex;align-items:center;justify-content:space-between;width:100%;margin:5px 0;padding:13px;background:#f4f2ff;color:#37334f;text-align:right}
+.groupItem small{color:#777}
+.statusComposer{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+.statusComposer textarea{width:100%;min-height:90px;resize:vertical;border:1px solid #e5e4ee;border-radius:10px;padding:12px;font:inherit}
+.statusComposer small{font-size:11px;color:#777}
+.statusCard{border:1px solid #eceaf3;border-radius:14px;padding:14px;margin:10px 0;background:#fff;display:flex;flex-direction:column;gap:9px}
+.statusCard>b{font-size:14px}
+.statusCard>small{font-size:11px;color:#888}
+.statusCard p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.statusImage{display:block;max-width:100%;max-height:420px;object-fit:contain;border-radius:10px}
+.statusCard>button{align-self:flex-start;background:#f1efff;color:#5545c5}
+.statusLikes{display:flex;flex-direction:column;gap:5px;border-top:1px solid #eee;padding-top:8px}
+.statusLikes small{font-size:11px;color:#777}
+@media(max-width:520px){.homeTabs{margin:4px 0 12px}.homeTabs button{font-size:13px;padding:10px 4px}.groupItem{gap:8px}.statusImage{max-height:320px}}
