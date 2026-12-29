@@ -67,3 +67,51 @@ header{direction:ltr}.headLeft{direction:rtl}
 .statusLikes{display:flex;flex-direction:column;gap:5px;border-top:1px solid #eee;padding-top:8px}
 .statusLikes small{font-size:11px;color:#777}
 @media(max-width:520px){.homeTabs{margin:4px 0 12px}.homeTabs button{font-size:13px;padding:10px 4px}.groupItem{gap:8px}.statusImage{max-height:320px}}
+
+
+/* WhatsApp-inspired MEDO status experience */
+.statusHome{max-width:620px;margin:0 auto}
+.waStatusRow{display:flex;align-items:center;gap:13px;width:100%;background:transparent;color:#29283d;text-align:right;padding:11px 4px;border-bottom:1px solid #f0eff4}
+.waStatusRow span{display:flex;flex-direction:column;flex:1;min-width:0}
+.waStatusRow strong{font-size:14px}
+.waStatusRow small{font-size:11px;color:#888;margin-top:3px}
+.waAvatarWrap{width:58px;height:58px;border-radius:50%;padding:3px;flex:0 0 auto;position:relative}
+.waAvatarWrap.unseen{background:conic-gradient(#16a36a,#16a36a 75%,#16a36a)}
+.waAvatarWrap.seen{background:#c9c9c9}
+.waAvatarWrap.own{background:#ddd}
+.waAvatar{width:100%;height:100%;border-radius:50%;background:#e9e6ff;display:grid;place-items:center;overflow:hidden;color:#5143b5;font-weight:800}
+.waAvatar img{width:100%;height:100%;object-fit:cover}
+.ownStatus{cursor:pointer}
+.ownStatus .waAvatarWrap>b{position:absolute;bottom:-2px;right:-3px;background:#6756e8;color:white;border:2px solid white;border-radius:50%;width:21px;height:21px;display:grid;place-items:center}
+.ownStatus>button{font-size:21px}
+.waComposer{margin:14px 0 22px;padding:12px;background:#faf9ff;border:1px solid #efedf7;border-radius:14px}
+.waComposer textarea{width:100%;min-height:70px;border:1px solid #e5e4ee;border-radius:10px;padding:10px;font:inherit}
+.statusColorRow{display:flex;gap:9px;margin:8px 0}
+.statusColorRow button{width:24px;height:24px;border-radius:50%;padding:0;border:2px solid white;box-shadow:0 0 0 1px #ddd}
+.statusColorRow button.picked{box-shadow:0 0 0 2px #333}
+.waSectionTitle{margin-top:18px}
+.statusHome h4{font-size:12px;color:#777;margin:16px 0 5px}
+.waStoryBackdrop{position:fixed;inset:0;z-index:60;background:#000d;display:flex;align-items:center;justify-content:center;padding:0}
+.waStory{position:relative;width:min(480px,100%);height:min(850px,100dvh);min-height:450px;border-radius:0;overflow:hidden;color:white;display:flex;flex-direction:column;box-shadow:0 15px 55px #0008}
+.waStoryBars{display:flex;gap:4px;padding:10px 9px 3px;z-index:2}
+.waStoryBars span{height:3px;background:#ffffff66;flex:1;border-radius:5px;overflow:hidden}
+.waStoryBars i{display:block;height:100%;background:#fff;opacity:.95}
+.waStoryBars i.filled{width:100%}
+.waStoryHead{display:flex;align-items:center;gap:10px;padding:10px;z-index:2}
+.waStoryHead>button{background:#0004;color:white;font-size:18px;padding:6px 10px}
+.waStoryIdentity{display:flex;align-items:center;gap:9px;flex:1}
+.waStoryIdentity img,.waStoryIdentity i{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#ffffff33;display:grid;place-items:center;font-style:normal}
+.waStoryIdentity span{display:flex;flex-direction:column}
+.waStoryIdentity b{font-size:13px}
+.waStoryIdentity small{font-size:10px;color:#ffffffbb}
+.waStoryMedia{width:100%;height:100%;min-height:0;object-fit:contain;flex:1}
+.waStoryText{flex:1;display:grid;place-items:center;text-align:center;padding:28px;font-size:clamp(24px,6vw,38px);font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}
+.waStoryFooter{max-height:35%;overflow:auto;background:#0007;padding:12px;display:flex;flex-direction:column;gap:7px}
+.waStoryFooter small{font-size:11px}
+.waReply{display:flex;gap:8px;padding:12px;background:#0008}
+.waReply input{background:#ffffff1c;color:white;border:1px solid #ffffff88;border-radius:24px;flex:1;min-width:0}
+.waReply input::placeholder{color:#ffffffbb}
+.waStoryPrev,.waStoryNext{position:absolute;top:65px;bottom:65px;width:30%;border-radius:0;background:transparent;z-index:1}
+.waStoryPrev{left:0}.waStoryNext{right:0}
+.waStoryHead,.waStoryFooter,.waReply,.waStoryBars{position:relative;z-index:3}
+@media(min-width:600px){.waStory{border-radius:16px;height:min(820px,94vh)}}
