@@ -190,3 +190,12 @@ input,textarea,select{font-size:16px;max-width:100%}
 .imagePreviewBackdrop img{max-width:100%;max-height:88dvh;object-fit:contain;border-radius:4px}
 .imagePreviewClose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;background:#ffffff24;color:white;font-size:28px}
 @media(max-width:520px){.chatMode .chatPage{border-radius:0}.chatMode .messages{padding:12px 9px}}
+
+/* MEDO separate install actions */
+.installTop{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+.installTop button,.installTop a{font-size:12px;padding:9px 10px;text-decoration:none;white-space:nowrap}
+.installLink{display:inline-flex;align-items:center;justify-content:center}
+.reservedInstallBtn{background:#efeff3;color:#92919b;cursor:not-allowed;opacity:.85}
+.headLeft{flex-wrap:wrap}
+.headLeft .installBtn,.headLeft .reservedInstallBtn{font-size:11px;padding:7px 8px;white-space:nowrap}
+@media(max-width:520px){.headLeft{gap:5px}.headLeft .installBtn,.headLeft .reservedInstallBtn{font-size:10px;padding:7px 6px}}
