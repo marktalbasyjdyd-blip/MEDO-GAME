@@ -1,0 +1,55 @@
+name: Build MEDO for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'package-lock.json'
+      - 'electron/**'
+      - '.github/workflows/build-windows.yml'
+      - 'src/**'
+      - 'index.html'
+      - 'vite.config.*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [ia32, x64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build MEDO
+        run: npm run build
+      - name: Package Windows installer
+        run: npx electron-builder --win nsis --${{ matrix.arch }}
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: MEDO-Windows-${{ matrix.arch }}
+          path: release/*.exe
+          if-no-files-found: error
+      - name: Publish installer release
+        if: matrix.arch == 'x64'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: medo-windows-1
+          name: MEDO for Windows
+          make_latest: true
+          files: release/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
