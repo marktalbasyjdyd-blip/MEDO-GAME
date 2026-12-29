@@ -72,7 +72,7 @@ jobs:
           p = files[0]
           s = p.read_text()
           if 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY' not in s:
-              pattern = r'public class MainActivity extends BridgeActivity\\s*\\{\\s*\\}'
+              pattern = r'public class MainActivity extends BridgeActivity\s*\{\s*\}'
               replacement = '''public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
@@ -97,7 +97,7 @@ jobs:
               if count != 1:
                   raise SystemExit('Unexpected MainActivity.java template; refusing to build without fullscreen setting')
               s = s.replace('import com.getcapacitor.BridgeActivity;',
-                            'import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;')
+                            'import com.getcapacitor.BridgeActivity;\nimport android.os.Bundle;')
               p.write_text(s)
           PY
       - name: Build APK
