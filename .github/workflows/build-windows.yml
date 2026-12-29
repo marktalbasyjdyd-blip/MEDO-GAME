@@ -43,13 +43,23 @@ jobs:
           name: MEDO-Windows-${{ matrix.arch }}
           path: release/*.exe
           if-no-files-found: error
-      - name: Publish installer release
-        if: matrix.arch == 'x64'
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download both installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: MEDO-Windows-*
+          path: installers
+          merge-multiple: true
+      - name: Publish installers
         uses: softprops/action-gh-release@v2
         with:
           tag_name: medo-windows-1
           name: MEDO for Windows
           make_latest: true
-          files: release/*.exe
+          files: installers/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
