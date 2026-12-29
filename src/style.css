@@ -236,3 +236,13 @@ input,textarea,select{font-size:16px;max-width:100%}
 .chatMode .attachMenu{border-radius:15px;box-shadow:0 8px 28px #0003}
 .messageFile{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 12px;border-radius:10px;background:#e8f0ec;color:#075e54;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 @media(max-width:520px){.chatMode .chatTop{min-height:62px}.chatMode .chatAvatar{width:40px;height:40px;min-width:40px}.chatMode .chatComposer .send .primary{width:42px;height:42px}}
+
+/* MEDO audio-only voice calls */
+.voiceCallBar{display:flex;align-items:center;gap:9px;padding:5px 12px;background:#075e54;color:#e7f5ef;font-size:11px}
+.voiceCallButton{width:35px;height:35px;border:0;border-radius:50%;background:#e7f5ef;color:#075e54;font-size:19px;display:grid;place-items:center}
+.voiceCallButton:disabled{opacity:.45}
+.voiceCallPanel{position:absolute;z-index:50;top:72px;left:50%;transform:translateX(-50%);width:min(320px,90vw);padding:16px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0004;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;color:#243b32}
+.voiceCallPanel b{font-size:15px}.voiceCallPanel span{font-size:12px;color:#64766d}
+.voiceCallPanel>div{display:flex;gap:12px}
+.voiceAccept,.voiceReject{min-width:84px;border-radius:22px;padding:10px 18px;color:#fff;font-weight:700}
+.voiceAccept{background:#138b52}.voiceReject{background:#c63b3b}
