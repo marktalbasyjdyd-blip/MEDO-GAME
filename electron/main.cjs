@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell } = require("electron");
+const { app, BrowserWindow, shell, session } = require("electron");
 const path = require("path");
 
 function createWindow() {
@@ -15,6 +15,10 @@ function createWindow() {
   win.loadFile(path.join(__dirname, "..", "dist", "index.html"));
 }
 app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback, details) => {
+    const wantsAudio = permission === "media" && Array.isArray(details?.mediaTypes) && details.mediaTypes.includes("audio");
+    callback(wantsAudio);
+  });
   createWindow();
   app.on("activate", () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });

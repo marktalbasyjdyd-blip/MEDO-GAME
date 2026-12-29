@@ -7,6 +7,8 @@ on:
       - 'capacitor.config.json'
       - 'package.json'
       - 'src/main.jsx'
+      - 'src/style.css'
+      - 'supabase/migrations/**'
       - '.github/workflows/build-android.yml'
   workflow_dispatch:
 
@@ -43,6 +45,18 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Add Android microphone permissions
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text()
+          marker = '    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
+          if marker not in s:
+              s = s.replace('</manifest>', marker + '\\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\\n</manifest>')
+          p.write_text(s)
+          PY
       - name: Sync Android project
         run: npx cap sync android
 
@@ -59,3 +73,5 @@ jobs:
           gh release create "medo-apk-${GITHUB_RUN_NUMBER}" android/app/build/outputs/apk/debug/app-debug.apk \
             --title "MEDO Android APK" \
             --notes "Install MEDO on Android. The app connects to the existing MEDO website and shared Supabase backend."
+          gh release view medo-android-latest >/dev/null 2>&1 || gh release create medo-android-latest --title "MEDO Android APK - Latest" --notes "Latest installable MEDO Android APK."
+          gh release upload medo-android-latest android/app/build/outputs/apk/debug/app-debug.apk --clobber
