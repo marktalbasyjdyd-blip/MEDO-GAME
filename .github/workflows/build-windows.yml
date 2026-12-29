@@ -28,8 +28,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Build MEDO
-        run: npm run build
+      - name: Build MEDO with relative asset paths for Electron
+        run: npm run build -- --base=./
       - name: Create one 32-bit installer compatible with 32-bit and 64-bit Windows
         run: npx electron-builder --win nsis --ia32 --publish never
       - name: Upload installer
