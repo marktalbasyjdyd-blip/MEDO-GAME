@@ -1,4 +1,4 @@
-name: Build MEDO for Windows
+name: Build MEDO for Windows (32-bit installer for 32/64-bit Windows)
 
 on:
   workflow_dispatch:
@@ -19,10 +19,6 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [ia32, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,36 +26,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Build MEDO
         run: npm run build
-      - name: Package Windows installer
-        run: npx electron-builder --win nsis --${{ matrix.arch }}
+      - name: Create one 32-bit installer compatible with 32-bit and 64-bit Windows
+        run: npx electron-builder --win nsis --ia32
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: MEDO-Windows-${{ matrix.arch }}
+          name: MEDO-Windows-Universal-Installer
           path: release/*.exe
           if-no-files-found: error
-
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download both installers
-        uses: actions/download-artifact@v4
-        with:
-          pattern: MEDO-Windows-*
-          path: installers
-          merge-multiple: true
-      - name: Publish installers
+      - name: Publish installer
         uses: softprops/action-gh-release@v2
         with:
           tag_name: medo-windows-1
-          name: MEDO for Windows
+          name: MEDO for Windows (32-bit and 64-bit compatible)
           make_latest: true
-          files: installers/*.exe
+          files: release/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
