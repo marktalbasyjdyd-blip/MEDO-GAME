@@ -41,3 +41,6 @@ header{direction:ltr}.headLeft{direction:rtl}
 
 /* MEDO profile header, standalone chat, and admin controls */
 .myIdentity{display:flex;align-items:center;justify-content:center;gap:9px}.myIdentity img{width:34px;height:34px;border-radius:50%;object-fit:cover}.settingsBtn{font-size:20px;min-width:42px}.chatPage{grid-column:1/-1;min-height:calc(100vh - 110px)}.chatTop{display:flex;align-items:center;gap:12px}.chatTop h3{margin:0}.adminRootPin{display:grid;grid-template-columns:1fr minmax(130px,180px) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.adminHint{font-size:12px;color:#777}.adminUser{grid-template-columns:minmax(90px,1fr) 110px auto auto}@media(max-width:520px){.myIdentity{grid-column:1/-1}.chatTop{flex-wrap:wrap}.adminRootPin{grid-template-columns:1fr}.adminUser{grid-template-columns:1fr 100px}}
+
+/* MEDO friend request flow */
+.friendRequests{margin-top:20px;padding-top:14px;border-top:1px solid var(--border,#ddd);display:flex;flex-direction:column;gap:10px}.friendRequests h3{margin:10px 0 4px}.requestRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border,#eee)}.requestRow span{flex:1;min-width:100px}.requestRow button{white-space:nowrap}.friendRequests>input{width:100%;box-sizing:border-box}
