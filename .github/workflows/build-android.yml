@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'capacitor.config.json'
+      - 'package.json'
+      - 'src/main.jsx'
       - '.github/workflows/build-android.yml'
   workflow_dispatch:
 
@@ -33,7 +35,7 @@ jobs:
       - name: Install web and Capacitor dependencies
         run: |
           npm install
-          npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
+          npm install @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7 @capacitor/app@^7
 
       - name: Build web assets
         run: npm run build
