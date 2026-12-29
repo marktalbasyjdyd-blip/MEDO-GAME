@@ -290,3 +290,14 @@ input,textarea,select{font-size:16px;max-width:100%}
  .systemTheme .bubble{background:#202c33;color:#e9edef}
  .systemTheme .bubble.mine{background:#005c4b;color:#e9edef}
 }
+
+.emojiButton{font-size:20px;background:#e9f4ed;color:#176b45;border-radius:50%;width:38px;height:38px;padding:0;flex:0 0 38px}
+.emojiPicker{position:absolute;bottom:64px;right:12px;z-index:20;background:white;border:1px solid #e2e6e9;box-shadow:0 8px 28px #0002;border-radius:14px;padding:9px;display:grid;grid-template-columns:repeat(5,38px);gap:4px}
+.emojiPicker button{font-size:22px;background:transparent;padding:5px;border-radius:8px}
+.emojiPicker button:hover{background:#eef6f1}
+.groupInviteRow{display:flex;align-items:center;gap:9px;margin:0;padding:8px;border-radius:9px;background:#f5f7f8}
+.groupInviteRow input{width:auto}
+.groupCallPanel{position:fixed;z-index:950;left:50%;bottom:18px;transform:translateX(-50%);width:min(420px,calc(100% - 24px));padding:16px;background:#eaf7f0;color:#165d3c;border:1px solid #b9e6cc;border-radius:16px;box-shadow:0 10px 35px #0002;display:flex;flex-direction:column;gap:8px;text-align:center}
+.groupCallPanel small{font-size:12px}
+.darkTheme .emojiPicker,.systemTheme .emojiPicker{background:#202c33;color:#e9edef;border-color:#40515b}
+.darkTheme .groupInviteRow,.systemTheme .groupInviteRow{background:#2a3942;color:#e9edef}
