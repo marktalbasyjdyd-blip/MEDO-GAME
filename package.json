@@ -39,12 +39,11 @@
         {
           "target": "nsis",
           "arch": [
-            "ia32",
-            "x64"
+            "ia32"
           ]
         }
       ],
-      "artifactName": "MEDO-Setup-${arch}.${ext}"
+      "artifactName": "MEDO-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
