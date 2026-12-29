@@ -60,6 +60,46 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
+      - name: Hide Android status bar for fullscreen MEDO
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          files = list(Path('android/app/src/main/java').rglob('MainActivity.java'))
+          if not files:
+              raise SystemExit('MainActivity.java was not generated')
+          p = files[0]
+          s = p.read_text()
+          if 'SYSTEM_UI_FLAG_IMMERSIVE_STICKY' not in s:
+              pattern = r'public class MainActivity extends BridgeActivity\\s*\\{\\s*\\}'
+              replacement = '''public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  hideStatusBar();
+              }
+              private void hideStatusBar() {
+                  getWindow().setFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN,
+                      android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
+                  getWindow().getDecorView().setSystemUiVisibility(
+                      android.view.View.SYSTEM_UI_FLAG_FULLSCREEN |
+                      android.view.View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY |
+                      android.view.View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+              }
+              @Override
+              public void onWindowFocusChanged(boolean hasFocus) {
+                  super.onWindowFocusChanged(hasFocus);
+                  if (hasFocus) hideStatusBar();
+              }
+          }'''
+              s, count = re.subn(pattern, replacement, s, count=1)
+              if count != 1:
+                  raise SystemExit('Unexpected MainActivity.java template; refusing to build without fullscreen setting')
+              s = s.replace('import com.getcapacitor.BridgeActivity;',
+                            'import com.getcapacitor.BridgeActivity;\\nimport android.os.Bundle;')
+              p.write_text(s)
+          PY
       - name: Build APK
         run: |
           cd android
