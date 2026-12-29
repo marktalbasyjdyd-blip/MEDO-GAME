@@ -311,3 +311,38 @@ input,textarea,select{font-size:16px;max-width:100%}
 
 .forwardedLabel,.pinnedLabel{display:block;font-size:10px;color:#7c8790;margin:2px 0}
 .darkTheme .forwardedLabel,.darkTheme .pinnedLabel{color:#c0ccd2}
+
+/* MEDO WhatsApp-like visual refresh */
+.app:not(.chatMode){background:#f0f2f5;color:#111b21;min-height:100dvh}
+.app:not(.chatMode)>header{background:#075e54;color:#fff;padding:0 18px;min-height:66px;border-bottom:1px solid #064e46;box-shadow:0 1px 3px #00000012}
+.app:not(.chatMode)>header strong,.app:not(.chatMode)>header b{color:#fff}
+.app:not(.chatMode) .myIdentity strong{color:#fff}
+.app:not(.chatMode) .settingsBtn{background:transparent;color:#fff}
+.app:not(.chatMode) .headLeft .installBtn{background:#0b806d;color:#fff;border:1px solid #ffffff2b}
+.app:not(.chatMode) .homeTabs{max-width:760px;margin:12px auto 0;background:#fff;border-radius:0;border-bottom:1px solid #dfe5e2;padding:0 8px;gap:0;box-shadow:0 1px 2px #00000008}
+.app:not(.chatMode) .homeTabs button{border-radius:0;color:#52635c;padding:13px 8px;border-bottom:3px solid transparent}
+.app:not(.chatMode) .homeTabs button.active{background:#fff;color:#075e54;border-bottom-color:#25a57a;box-shadow:none}
+.app:not(.chatMode) .homeGrid{max-width:760px;margin:0 auto;padding:0 0 20px}
+.app:not(.chatMode) .peoplePanel{border:0;border-radius:0;background:#fff;min-height:calc(100dvh - 125px);box-shadow:0 1px 2px #0000000a}
+.app:not(.chatMode) .peoplePanel>h3{color:#075e54;border-bottom:1px solid #edf0ed;padding:14px 16px 11px;margin:0}
+.app:not(.chatMode) .friendRequests{padding:0 14px 16px}
+.app:not(.chatMode) .friendRequests>input{background:#f0f2f5;border:0;border-radius:9px;padding:11px 14px;margin:12px 0}
+.app:not(.chatMode) .peoplePanel .person{min-height:72px;padding:10px 8px;border-bottom:1px solid #edf0ed}
+.app:not(.chatMode) .peoplePanel .person:hover,.app:not(.chatMode) .peoplePanel .chosen{background:#f5f8f6}
+.app:not(.chatMode) .peoplePanel .person i{width:50px;height:50px;background:#dce9e2;color:#075e54}
+.app:not(.chatMode) .friendLabel{color:#172b24}
+.app:not(.chatMode) .friendPresence{color:#66756e!important}
+.app:not(.chatMode) .requestRow button:not(.dangerBtn){background:#087e67;color:#fff}
+.app:not(.chatMode) .unreadBadge{background:#25a56a}
+.app:not(.chatMode) .primary{background:#087e67;color:#fff}
+.app:not(.chatMode) .error{background:#fff4f2;color:#a53c34}
+.voiceCallPanel{border:1px solid #dce9e2;box-shadow:0 12px 36px #0003}
+.callTimer{display:block;margin-top:5px;font-size:22px;letter-spacing:2px;color:#087e67;font-variant-numeric:tabular-nums}
+.privacySettings select{width:100%;padding:10px;border:1px solid #dce5df;border-radius:9px;background:#fff;color:#26332d;margin:5px 0 10px}
+.privacySettings>button{margin:4px 0 12px;background:#e4f1e9;color:#075e54}
+@media(max-width:520px){
+ .app:not(.chatMode)>header{padding:8px 10px;min-height:60px}
+ .app:not(.chatMode) .headLeft .installBtn{font-size:9px;padding:6px 5px}
+ .app:not(.chatMode) .homeTabs{margin-top:8px}
+ .app:not(.chatMode) .homeGrid{padding:0}
+}
