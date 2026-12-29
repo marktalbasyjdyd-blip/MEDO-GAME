@@ -216,3 +216,23 @@ input,textarea,select{font-size:16px;max-width:100%}
 .removeFriendBtn{margin-top:8px;background:#fff0f0;color:#b42318;border:1px solid #f0caca}.myIdentity{display:flex;align-items:center;justify-content:center;gap:9px}.identityPhoto{padding:0;background:transparent;border-radius:50%;width:36px;height:36px;overflow:hidden;flex:0 0 auto}.identityPhoto img{width:100%;height:100%;object-fit:cover}.changeAvatarBtn{width:24px;height:24px;padding:0;border-radius:50%;background:#e7f1eb;color:#176348;font-size:18px;line-height:1}
 .waStoryBackdrop{padding:0}.waStory{width:100vw;max-width:none;height:100dvh;max-height:none;min-height:100dvh;border-radius:0}@media(min-width:600px){.waStory{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0}}
 @media(max-width:520px){.chatComposer .send{gap:5px}.recordButton{width:38px;height:38px}.attachImage{width:38px;height:38px}.attachMenu{bottom:47px}.messageVideo{width:min(78vw,360px)}}
+
+
+/* MEDO chat polish: WhatsApp-inspired green theme */
+.chatMode .chatTop{background:#075e54!important;box-shadow:0 1px 3px #0002}
+.chatAvatarButton{display:grid;place-items:center;flex:0 0 auto;padding:0;border:0;background:transparent;border-radius:50%;cursor:zoom-in}
+.chatAvatarButton .chatAvatar{display:block;cursor:zoom-in}
+.chatMode .chatContact b{font-weight:600;letter-spacing:.1px}
+.chatMode .messages{background-color:#efeae2;background-image:radial-gradient(#d8d0c4 .6px,transparent .6px);background-size:19px 19px}
+.chatMode .bubble{box-shadow:0 1px 1px #0002;border-radius:12px 12px 12px 3px}
+.chatMode .bubble.mine{background:#d9fdd3;border-radius:12px 12px 3px 12px}
+.chatMode .bubble small{display:inline-block;margin-inline-start:8px;color:#66766e}
+.chatMode .chatComposer{background:#f0f2f0;border-top:0;padding:8px 9px calc(8px + env(safe-area-inset-bottom))}
+.chatMode .chatComposer .send{gap:7px}
+.chatMode .chatComposer .send>input{background:#fff;border:0;border-radius:24px;min-height:44px;padding-inline:15px;box-shadow:0 1px 2px #0000000b}
+.chatMode .attachImage,.chatMode .recordButton{background:#fff;color:#087e67}
+.chatMode .chatComposer .send .primary{background:#087e67;color:#fff;border-radius:50%;width:44px;height:44px;padding:0;font-size:0;position:relative}
+.chatMode .chatComposer .send .primary:after{content:'➤';font-size:19px}
+.chatMode .attachMenu{border-radius:15px;box-shadow:0 8px 28px #0003}
+.messageFile{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 12px;border-radius:10px;background:#e8f0ec;color:#075e54;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:520px){.chatMode .chatTop{min-height:62px}.chatMode .chatAvatar{width:40px;height:40px;min-width:40px}.chatMode .chatComposer .send .primary{width:42px;height:42px}}
