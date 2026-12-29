@@ -115,3 +115,10 @@ header{direction:ltr}.headLeft{direction:rtl}
 .waStoryPrev{left:0}.waStoryNext{right:0}
 .waStoryHead,.waStoryFooter,.waReply,.waStoryBars{position:relative;z-index:3}
 @media(min-width:600px){.waStory{border-radius:16px;height:min(820px,94vh)}}
+
+
+/* Keep MEDO at a fixed mobile scale */
+html,body,#root,.app{max-width:100%;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
+html{overscroll-behavior-x:none}
+body{overflow-x:hidden}
+input,textarea,select{font-size:16px;max-width:100%}
