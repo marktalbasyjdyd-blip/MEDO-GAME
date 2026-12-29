@@ -153,3 +153,13 @@ input,textarea,select{font-size:16px;max-width:100%}
 .settingsActions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 .settingsActions button{flex:1;min-width:135px;padding:11px}
 @media(max-width:520px){.chatPage{min-height:calc(100dvh - 90px);border-radius:12px}.chatPage .messages{padding:12px 9px}.chatPage .bubble{max-width:88%}.expiryPicker{gap:5px}.expiryPicker input{width:115px}}
+
+/* WhatsApp-inspired contacts list */
+.peoplePanel{background:#fff;border-radius:14px}
+.peoplePanel>h3{font-size:17px;color:#1f3c32;padding-bottom:10px;border-bottom:1px solid #edf0ed}
+.peoplePanel .person{min-height:65px;gap:12px;border-bottom:1px solid #edf0ed;padding:9px 7px;color:#26332d}
+.peoplePanel .person i{width:46px;height:46px;background:#e3eee8;color:#31614b;border-radius:50%}
+.peoplePanel .friendLabel{font-size:14px;font-weight:700}
+.friendRequests{border-top:0;margin-top:10px}
+.friendRequests h3{color:#60746a;font-size:13px}
+.requestRow{border-color:#edf0ed}
