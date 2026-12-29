@@ -308,3 +308,6 @@ input,textarea,select{font-size:16px;max-width:100%}
 .messageSticker{display:block;font-size:48px;line-height:1.2;padding:4px}
 .darkTheme .stickerPicker,.systemTheme .stickerPicker{background:#202c33;color:#e9edef;border-color:#40515b}
 .darkTheme .stickerPicker button,.systemTheme .stickerPicker button{background:#2a3942}
+
+.forwardedLabel,.pinnedLabel{display:block;font-size:10px;color:#7c8790;margin:2px 0}
+.darkTheme .forwardedLabel,.darkTheme .pinnedLabel{color:#c0ccd2}
