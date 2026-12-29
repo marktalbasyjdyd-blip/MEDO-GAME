@@ -122,3 +122,34 @@ html,body,#root,.app{max-width:100%;-webkit-text-size-adjust:100%;touch-action:p
 html{overscroll-behavior-x:none}
 body{overflow-x:hidden}
 input,textarea,select{font-size:16px;max-width:100%}
+
+
+/* MEDO WhatsApp-like private chat */
+.chatPage{background:#efeae2;border:0;border-radius:16px;overflow:hidden;padding:0;min-height:calc(100dvh - 105px);box-shadow:0 2px 14px #33251b12}
+.chatTop{min-height:66px;background:#f7f7f7;border-bottom:1px solid #e5e2dc;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.chatBack{font-size:26px;line-height:1;background:transparent;color:#52645d;padding:4px 9px}
+.chatAvatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#dce8df;color:#426052;display:grid;place-items:center;font-style:normal;font-weight:800;flex:0 0 auto}
+.chatContact{display:flex;flex-direction:column;gap:1px}
+.chatContact b{font-size:15px;color:#242b29}
+.chatContact small{font-size:11px;color:#78827e}
+.chatPage .messages{max-height:none;min-height:220px;flex:1;padding:18px 12px;gap:8px;background-color:#efeae2;background-image:radial-gradient(#c9c0b3 0.55px,transparent 0.55px);background-size:17px 17px}
+.chatPage .bubble{position:relative;max-width:min(82%,440px);background:#fff;border-radius:12px 12px 12px 3px;padding:9px 11px;box-shadow:0 1px 1px #00000012;color:#303633;font-size:14px;line-height:1.55}
+.chatPage .bubble.mine{background:#d9fdd3;color:#26342b;border-radius:12px 12px 3px 12px}
+.chatPage .bubble small{color:#7d8981;font-size:10px;margin-top:3px}
+.messageImage{display:block;max-width:min(260px,65vw);max-height:340px;object-fit:contain;border-radius:8px;margin-bottom:5px;cursor:zoom-in}
+.deleteMessage{display:block;margin:5px 0 0 auto;padding:2px 6px;font-size:10px;color:#a14a4a;background:transparent}
+.chatComposer{background:#f7f7f7;padding:9px 10px;border-top:1px solid #e3e0da}
+.chatComposer .send{display:flex;align-items:center;gap:7px}
+.chatComposer .send input[type=text],.chatComposer .send>input{flex:1;min-width:0;border:0;border-radius:22px;background:white;padding:11px 14px}
+.chatComposer .send .primary{border-radius:22px;padding:10px 16px}
+.attachImage{width:39px;height:39px;border-radius:50%;background:#e8eee9;color:#49675a;display:grid;place-items:center;font-size:24px;cursor:pointer;margin:0;flex:0 0 auto}
+.attachImage input{display:none}
+.expiryPicker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 3px 0}
+.expiryPicker label{margin:0;font-size:11px;color:#6f7772}
+.expiryPicker select,.expiryPicker input{width:auto;max-width:100%;font:inherit;font-size:11px;border:1px solid #e0e4df;border-radius:8px;background:#fff;padding:5px 7px;color:#4b5750}
+.expiryPicker input{width:145px}
+.selectedImage{display:block;color:#60746a;font-size:11px;padding:4px}
+.selectedImage button{font-size:10px;padding:3px 7px}
+.settingsActions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.settingsActions button{flex:1;min-width:135px;padding:11px}
+@media(max-width:520px){.chatPage{min-height:calc(100dvh - 90px);border-radius:12px}.chatPage .messages{padding:12px 9px}.chatPage .bubble{max-width:88%}.expiryPicker{gap:5px}.expiryPicker input{width:115px}}
