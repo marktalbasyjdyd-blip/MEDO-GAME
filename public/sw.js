@@ -4,13 +4,15 @@ self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (_) {}
   const title = data.title || 'رسالة جديدة على MEDO';
+  const isCall = data.type === 'incoming_call';
   const options = {
     body: data.body || 'لديك رسالة جديدة',
     icon: '/icon.svg',
     badge: '/icon.svg',
-    data: { url: data.url || '/' },
-    tag: 'medo-message',
-    renotify: true
+    data: { url: data.url || '/', type: data.type || 'message' },
+    tag: data.tag || (isCall ? 'medo-incoming-call' : 'medo-message'),
+    renotify: true,
+    ...(isCall ? { vibrate: [300, 120, 300, 120, 500], requireInteraction: true, actions: [{ action: 'answer', title: 'فتح والرد' }] } : {})
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
