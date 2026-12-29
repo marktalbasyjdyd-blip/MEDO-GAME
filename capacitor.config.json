@@ -1,10 +1,5 @@
 {
   "appId": "com.medo.app",
   "appName": "MEDO",
-  "webDir": "dist",
-  "server": {
-    "url": "https://medo-mefo1.vercel.app",
-    "cleartext": false,
-    "androidScheme": "https"
-  }
+  "webDir": "dist"
 }
