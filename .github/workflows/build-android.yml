@@ -15,7 +15,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # Build the installable Android package for MEDO.\n      - name: Checkout
+      # Build the installable Android package for MEDO.
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Node
