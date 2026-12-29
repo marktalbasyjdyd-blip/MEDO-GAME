@@ -8,7 +8,7 @@ function App(){
  const[installPrompt,IP]=useState(null),[installHelp,IH]=useState(false),[isInstalled,AI]=useState(()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true);
  const[settings,SS]=useState(false),[displayName,SD]=useState(''),[bio,SB]=useState(''),[avatar,SA]=useState(null),[avatarFile,SAV]=useState(null),[saving,SSV]=useState(false),[rootPin,SRPIN]=useState(''),[page,SPG]=useState('friends');
  const[isAdmin,SADM]=useState(false),[adminUsers,SAU]=useState([]),[adminLoading,SAL]=useState(false),[resetPins,SRP]=useState({});
- const[homeTab,SH]=useState('friends'),[groups,SG]=useState([]),[groupMembers,SGB]=useState({}),[selectedGroup,SGr]=useState(null),[groupMessages,SGM]=useState([]),[groupDraft,SGD]=useState(''),[newGroupName,SNGN]=useState(''),[chosenFriends,SCF]=useState([]),[statuses,SST]=useState([]),[statusText,SSTX]=useState(''),[statusFile,SSF]=useState(null),[statusBusy,SSB]=useState(false);
+ const[homeTab,SH]=useState('friends'),[groups,SG]=useState([]),[groupMembers,SGB]=useState({}),[selectedGroup,SGr]=useState(null),[groupMessages,SGM]=useState([]),[groupDraft,SGD]=useState(''),[newGroupName,SNGN]=useState(''),[chosenFriends,SCF]=useState([]),[statuses,SST]=useState([]),[statusText,SSTX]=useState(''),[statusFile,SSF]=useState(null),[statusBusy,SSB]=useState(false);const[statusViewer,SSVWR]=useState(null),[statusReply,SSR]=useState(''),[statusBackground,SSBG]=useState('#6756e8');
  useEffect(()=>{supabase.auth.getSession().then(({data})=>S(data.session));const{data}=supabase.auth.onAuthStateChange((_,s)=>S(s));return()=>data.subscription.unsubscribe()},[]);
  const me=session?.user?.id;
  const ROOT_ADMIN_ID='494d05f1-e75e-42a9-9437-c9ee9e5bedb6';
