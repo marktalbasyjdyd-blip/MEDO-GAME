@@ -31,7 +31,7 @@ jobs:
       - name: Build MEDO
         run: npm run build
       - name: Create one 32-bit installer compatible with 32-bit and 64-bit Windows
-        run: npx electron-builder --win nsis --ia32
+        run: npx electron-builder --win nsis --ia32 --publish never
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
