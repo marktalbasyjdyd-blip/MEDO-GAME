@@ -114,4 +114,5 @@ jobs:
             --title "MEDO Android APK" \
             --notes "Install MEDO on Android. The app connects to the existing MEDO website and shared Supabase backend."
           gh release view medo-android-latest >/dev/null 2>&1 || gh release create medo-android-latest --title "MEDO Android APK - Latest" --notes "Latest installable MEDO Android APK."
+          gh release delete-asset medo-android-latest app-debug.apk --yes >/dev/null 2>&1 || true
           gh release upload medo-android-latest android/app/build/outputs/apk/debug/app-debug.apk --clobber
