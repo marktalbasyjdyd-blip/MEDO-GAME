@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {App as CapacitorApp} from '@capacitor/app';
 import{createRoot}from'react-dom/client';
 import{supabase}from'./supabase';
 import'./style.css';
@@ -47,6 +48,7 @@ function App(){
  async function loadAdminIfAllowed(){if(!me)return;try{const{data,error}=await supabase.functions.invoke('medo-admin',{body:{action:'list_users'}});if(!error&&!data?.error){SADM(true);const{data:seen}=await supabase.from('medo_admin_profiles').select('id,last_seen_at');const times=new Map((seen||[]).map(x=>[x.id,x.last_seen_at]));SAU((data.users||[]).map(u=>({...u,last_seen_at:times.get(u.id)||null})))}else{SADM(false);SAU([])}}catch{SADM(false)}}
  async function loadAdmin(){SAL(true);await loadAdminIfAllowed();SAL(false)}
  async function adminAction(body){const{data,error}=await supabase.functions.invoke('medo-admin',{body});if(error||data?.error){E(data?.error||'تعذر تنفيذ العملية');return false}await loadAdmin();return true}
+ useEffect(()=>{let mounted=true;let subscription=null;CapacitorApp.addListener('backButton',()=>{const s=backState.current;if(s.imagePreview){SIP(null);return}if(s.statusViewer){SSVWR(null);return}if(s.settings){SS(false);return}if(s.chatMenuOpen){SCMO(false);return}if(s.page==='chat'){SPG('friends');return}}).then(handle=>{if(mounted)subscription=handle;else handle.remove()}).catch(()=>{});return()=>{mounted=false;subscription?.remove()}},[]);
  const backState=useRef({});backState.current={imagePreview,statusViewer,settings,chatMenuOpen,page};
  useEffect(()=>{const pushGuard=()=>window.history.pushState({medoAppGuard:true},'',window.location.href);pushGuard();const handleBack=()=>{pushGuard();const s=backState.current;if(s.imagePreview){SIP(null);return}if(s.statusViewer){SSVWR(null);return}if(s.settings){SS(false);return}if(s.chatMenuOpen){SCMO(false);return}if(s.page==='chat'){SPG('friends');return}};const handleEscape=e=>{if(e.key==='Escape'){e.preventDefault();const s=backState.current;if(s.imagePreview)SIP(null);else if(s.statusViewer)SSVWR(null);else if(s.settings)SS(false);else if(s.chatMenuOpen)SCMO(false);else if(s.page==='chat')SPG('friends')}};window.addEventListener('popstate',handleBack);window.addEventListener('keydown',handleEscape);return()=>{window.removeEventListener('popstate',handleBack);window.removeEventListener('keydown',handleEscape)}},[]);
  useEffect(()=>{if(me)loadAdminIfAllowed()},[me]);
