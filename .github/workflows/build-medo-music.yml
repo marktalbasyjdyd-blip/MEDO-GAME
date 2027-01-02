@@ -24,17 +24,36 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Extract Android source archive
+      - name: Recover and extract Android source archive
+        shell: bash
         run: |
-          file MEDO_MUSIC/source.zip
-          unzip -tq MEDO_MUSIC/source.zip
-          unzip -q MEDO_MUSIC/source.zip -d MEDO_MUSIC/unpacked
+          set -e
+          mkdir -p MEDO_MUSIC/unpacked
+          if unzip -tq MEDO_MUSIC/source.zip; then
+            unzip -oq MEDO_MUSIC/source.zip -d MEDO_MUSIC/unpacked
+          else
+            echo "Archive directory is damaged; attempting ZIP recovery"
+            zip -FF MEDO_MUSIC/source.zip --out MEDO_MUSIC/source-recovered.zip
+            unzip -tq MEDO_MUSIC/source-recovered.zip
+            unzip -oq MEDO_MUSIC/source-recovered.zip -d MEDO_MUSIC/unpacked
+          fi
+          find MEDO_MUSIC/unpacked -maxdepth 4 -type f | head -40
+      - name: Locate Gradle project
+        id: locate
+        shell: bash
+        run: |
+          PROJECT_DIR="$(find MEDO_MUSIC/unpacked -name settings.gradle.kts -printf '%h\n' | head -1)"
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "No settings.gradle.kts found in recovered source archive"
+            exit 1
+          fi
+          echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
       - name: Build debug APK
-        working-directory: MEDO_MUSIC/unpacked/medo_work
-        run: gradle --no-daemon assembleDebug
+        working-directory: ${{ github.workspace }}
+        run: gradle --no-daemon -p "${{ steps.locate.outputs.dir }}" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MEDO-MUSIC-debug-apk
-          path: MEDO_MUSIC/unpacked/medo_work/app/build/outputs/apk/debug/*.apk
+          path: MEDO_MUSIC/unpacked/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
