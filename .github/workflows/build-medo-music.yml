@@ -24,8 +24,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Extract Android source
-        run: unzip -q MEDO_MUSIC/source.zip -d MEDO_MUSIC/unpacked
+      - name: Decode and extract Android source
+        run: |
+          base64 -d MEDO_MUSIC/source.zip > MEDO_MUSIC/source-real.zip
+          unzip -q MEDO_MUSIC/source-real.zip -d MEDO_MUSIC/unpacked
       - name: Build debug APK
         working-directory: MEDO_MUSIC/unpacked/medo_work
         run: gradle --no-daemon assembleDebug
