@@ -27,29 +27,32 @@ jobs:
       - name: Recover and extract Android source archive
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
           mkdir -p MEDO_MUSIC/unpacked
           if unzip -tq MEDO_MUSIC/source.zip; then
             unzip -oq MEDO_MUSIC/source.zip -d MEDO_MUSIC/unpacked
           else
-            echo "Archive directory is damaged; attempting ZIP recovery"
-            zip -FF MEDO_MUSIC/source.zip --out MEDO_MUSIC/source-recovered.zip
+            echo "Attempting non-interactive ZIP recovery from the available final archive segment"
+            printf 'e\n' | zip -FF MEDO_MUSIC/source.zip --out MEDO_MUSIC/source-recovered.zip || true
+            if [ ! -s MEDO_MUSIC/source-recovered.zip ]; then
+              echo "ZIP recovery produced no output"
+              exit 1
+            fi
             unzip -tq MEDO_MUSIC/source-recovered.zip
             unzip -oq MEDO_MUSIC/source-recovered.zip -d MEDO_MUSIC/unpacked
           fi
-          find MEDO_MUSIC/unpacked -maxdepth 4 -type f | head -40
+          find MEDO_MUSIC/unpacked -maxdepth 6 -type f | head -60
       - name: Locate Gradle project
         id: locate
         shell: bash
         run: |
-          PROJECT_DIR="$(find MEDO_MUSIC/unpacked -name settings.gradle.kts -printf '%h\n' | head -1)"
+          PROJECT_DIR="$(find MEDO_MUSIC/unpacked -name settings.gradle.kts -printf '%h\\n' | head -1)"
           if [ -z "$PROJECT_DIR" ]; then
             echo "No settings.gradle.kts found in recovered source archive"
             exit 1
           fi
           echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
       - name: Build debug APK
-        working-directory: ${{ github.workspace }}
         run: gradle --no-daemon -p "${{ steps.locate.outputs.dir }}" assembleDebug
       - uses: actions/upload-artifact@v4
         with:
